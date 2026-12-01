@@ -1,5 +1,4 @@
 <?xml version="1.0"?>
-<!-- Export OPNsense anonymise : mot de passe root, cle privee et certificat web masques (REDACTED), IP de la session d'administration masquee. Ne pas reimporter tel quel. -->
 <opnsense>
   <trigger_initial_wizard/>
   <theme>opnsense</theme>
@@ -173,7 +172,7 @@
       <lock>1</lock>
     </opt5>
   </interfaces>
-  <dnsmasq version="1.0.9" persisted_at="1795512092.69" description="Dnsmasq DNS and DHCP">
+  <dnsmasq version="1.0.9" persisted_at="1796005203.12" description="Dnsmasq DNS and DHCP">
     <enable>1</enable>
     <regdhcp>0</regdhcp>
     <regdhcpstatic>0</regdhcpstatic>
@@ -187,7 +186,7 @@
     <strictbind>0</strictbind>
     <dnssec>0</dnssec>
     <regdhcpdomain/>
-    <interface>lan</interface>
+    <interface>lan,opt4</interface>
     <port>53053</port>
     <dns_forward_max/>
     <cache_size/>
@@ -251,6 +250,26 @@
       <ra_router_lifetime/>
       <description/>
     </dhcp_ranges>
+    <dhcp_ranges uuid="aabf7edd-f10b-4981-a06e-d2ee7a1cc4ea">
+      <interface>opt4</interface>
+      <set_tag/>
+      <start_addr>10.10.40.10</start_addr>
+      <end_addr>10.10.40.20</end_addr>
+      <subnet_mask/>
+      <constructor/>
+      <mode/>
+      <prefix_len/>
+      <lease_time/>
+      <domain_type>range</domain_type>
+      <domain/>
+      <nosync>0</nosync>
+      <ra_mode/>
+      <ra_priority/>
+      <ra_mtu/>
+      <ra_interval/>
+      <ra_router_lifetime/>
+      <description/>
+    </dhcp_ranges>
   </dnsmasq>
   <nat>
     <outbound>
@@ -265,7 +284,7 @@
   </ntpd>
   <OPNsense>
     <Firewall>
-      <Filter version="1.0.5" persisted_at="1795993893.04" description="Firewall rules (new)">
+      <Filter version="1.0.5" persisted_at="1796120691.52" description="Firewall rules (new)">
         <general/>
         <rules>
           <rule uuid="84656bc0-90ca-44a1-b2f0-68b0fee75fb3">
@@ -453,8 +472,8 @@
             <source_net>opt1</source_net>
             <source_not>0</source_not>
             <source_port/>
-            <destination_net>any</destination_net>
-            <destination_not>0</destination_not>
+            <destination_net>RFC1918_prive</destination_net>
+            <destination_not>1</destination_not>
             <destination_port/>
             <divert-to/>
             <gateway/>
@@ -509,8 +528,8 @@
             <source_net>opt2</source_net>
             <source_not>0</source_not>
             <source_port/>
-            <destination_net>any</destination_net>
-            <destination_not>0</destination_not>
+            <destination_net>RFC1918_prive</destination_net>
+            <destination_not>1</destination_not>
             <destination_port/>
             <divert-to/>
             <gateway/>
@@ -565,8 +584,8 @@
             <source_net>opt3</source_net>
             <source_not>0</source_not>
             <source_port/>
-            <destination_net>any</destination_net>
-            <destination_not>0</destination_not>
+            <destination_net>RFC1918_prive</destination_net>
+            <destination_not>1</destination_not>
             <destination_port/>
             <divert-to/>
             <gateway/>
@@ -621,8 +640,8 @@
             <source_net>opt4</source_net>
             <source_not>0</source_not>
             <source_port/>
-            <destination_net>any</destination_net>
-            <destination_not>0</destination_not>
+            <destination_net>RFC1918_prive</destination_net>
+            <destination_not>1</destination_not>
             <destination_port/>
             <divert-to/>
             <gateway/>
@@ -1172,11 +1191,29 @@
       <Lvtemplate version="0.0.1" persisted_at="1795512092.47" description="Firewall Live View filter templates">
         <templates/>
       </Lvtemplate>
-      <Alias version="1.0.1" persisted_at="1795512092.70" description="Firewall aliases">
+      <Alias version="1.0.1" persisted_at="1796120623.84" description="Firewall aliases">
         <geoip>
           <url/>
         </geoip>
-        <aliases/>
+        <aliases>
+          <alias uuid="49ce5a2c-b599-4b20-8b2c-c797b2446c70">
+            <enabled>1</enabled>
+            <name>RFC1918_prive</name>
+            <type>network</type>
+            <path_expression/>
+            <proto/>
+            <interface/>
+            <counters>0</counters>
+            <updatefreq/>
+            <content>10.0.0.0/8</content>
+            <password/>
+            <username/>
+            <authtype/>
+            <expire/>
+            <categories/>
+            <description/>
+          </alias>
+        </aliases>
       </Alias>
       <Category version="1.0.0" persisted_at="1795512092.70" description="Firewall categories">
         <categories/>
@@ -1290,8 +1327,22 @@
       <zones/>
       <templates/>
     </captiveportal>
-    <cron version="1.0.4" persisted_at="1795512092.46" description="Cron settings">
-      <jobs/>
+    <cron version="1.0.4" persisted_at="1795999102.77" description="Cron settings">
+      <jobs>
+        <job uuid="cfcbb51e-94c8-4f3a-835b-8b5215c2aeb2">
+          <origin>IDS</origin>
+          <enabled>0</enabled>
+          <minutes>0</minutes>
+          <hours>0</hours>
+          <days>*</days>
+          <months>*</months>
+          <weekdays>*</weekdays>
+          <who>root</who>
+          <command>ids update</command>
+          <parameters/>
+          <description>ids rule updates</description>
+        </job>
+      </jobs>
     </cron>
     <DHCRelay version="1.0.1" persisted_at="1795512092.47" description="DHCRelay configuration"/>
     <Netflow version="1.0.1" persisted_at="1795512092.47" description="NetFlow configuration">
@@ -1321,21 +1372,30 @@
         <interface/>
       </general>
     </Hostwatch>
-    <IDS version="1.1.2" persisted_at="1795512092.97" description="Intrusion detection">
+    <IDS version="1.1.2" persisted_at="1795999294.84" description="Intrusion detection">
       <rules/>
       <policies/>
       <userDefinedRules/>
-      <files/>
+      <files>
+        <file uuid="f126bc6c-5f6a-4888-bf24-5f19e6067178">
+          <filename>emerging-attack_response.rules</filename>
+          <enabled>1</enabled>
+        </file>
+        <file uuid="0c540d39-18d9-429b-b9d4-e7be3e4ec2da">
+          <filename>emerging-exploit.rules</filename>
+          <enabled>1</enabled>
+        </file>
+      </files>
       <fileTags/>
       <general>
-        <enabled>0</enabled>
-        <mode>pcap</mode>
+        <enabled>1</enabled>
+        <mode>netmap</mode>
         <divert_listeners>1</divert_listeners>
         <promisc>0</promisc>
         <interfaces>wan</interfaces>
         <homenet>192.168.0.0/16,10.0.0.0/8,172.16.0.0/12</homenet>
         <defaultPacketSize/>
-        <UpdateCron/>
+        <UpdateCron>cfcbb51e-94c8-4f3a-835b-8b5215c2aeb2</UpdateCron>
         <AlertLogrotate>W0D23</AlertLogrotate>
         <AlertSaveLogs>4</AlertSaveLogs>
         <MPMAlgo/>
@@ -1395,11 +1455,11 @@
           <server_port>53001</server_port>
         </general>
       </ddns>
-      <dhcp4 version="1.0.5" persisted_at="1795512093.22" description="Kea DHCPv4 configuration">
+      <dhcp4 version="1.0.5" persisted_at="1796005231.81" description="Kea DHCPv4 configuration">
         <general>
-          <enabled>0</enabled>
+          <enabled>1</enabled>
           <manual_config>0</manual_config>
-          <interfaces/>
+          <interfaces>opt4</interfaces>
           <service_sockets_max_retries/>
           <service_sockets_retry_wait_time/>
           <valid_lifetime>4000</valid_lifetime>
@@ -1421,7 +1481,45 @@
           <this_server_name/>
           <max_unacked_clients>2</max_unacked_clients>
         </ha>
-        <subnets/>
+        <subnets>
+          <subnet4 uuid="de7718e9-aa0a-442a-b03a-41b3a2b7f7c6">
+            <subnet>10.10.40.0/24</subnet>
+            <valid_lifetime/>
+            <next_server/>
+            <option_data_autocollect>1</option_data_autocollect>
+            <option_data>
+              <domain_name_servers>10.10.40.1</domain_name_servers>
+              <domain_search/>
+              <routers>10.10.40.1</routers>
+              <static_routes/>
+              <classless_static_route/>
+              <domain_name/>
+              <ntp_servers>10.10.40.1</ntp_servers>
+              <time_servers/>
+              <tftp_server_name/>
+              <boot_file_name/>
+              <v6_only_preferred/>
+              <v4_dnr/>
+            </option_data>
+            <option/>
+            <match-client-id>1</match-client-id>
+            <allocator/>
+            <pools>10.10.40.10 - 10.10.40.20</pools>
+            <ddns_forward_zone/>
+            <ddns_reverse_zone/>
+            <ddns_qualifying_suffix/>
+            <ddns_dns_server/>
+            <ddns_dns_port/>
+            <ddns_domain_key_name/>
+            <ddns_domain_key_secret/>
+            <ddns_domain_key_algorithm/>
+            <ddns_override_no_update>0</ddns_override_no_update>
+            <ddns_override_client_update>0</ddns_override_client_update>
+            <ddns_update_on_renew>0</ddns_update_on_renew>
+            <ddns_conflict_resolution_mode/>
+            <description/>
+          </subnet4>
+        </subnets>
         <reservations/>
         <options/>
         <ha_peers/>
@@ -1777,9 +1875,9 @@
     </unboundplus>
   </OPNsense>
   <revision>
-    <username>root@REDACTED</username>
-    <description>/api/firewall/filter/toggle_rule/f8fd7acc-7bf8-4bf1-89a8-36533a21509c made changes</description>
-    <time>1795993893.04</time>
+    <username>root@192.168.137.2</username>
+    <description>/api/firewall/filter/set_rule/1a08f2c4-b626-4842-9163-7932cc8a9bfe made changes</description>
+    <time>1796120691.52</time>
   </revision>
   <hasync version="1.0.2" persisted_at="1795512092.10" description="HA sync">
     <disablepreempt>0</disablepreempt>
