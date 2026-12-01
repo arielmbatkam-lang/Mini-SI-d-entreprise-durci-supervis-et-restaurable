@@ -24,7 +24,7 @@ Pour déployer et reproduire cette infrastructure dans des conditions optimales,
 
 ---
 
-## Ce que l'on apprend en le mettant en place (Compétences recherchées en entreprise)
+## Ce que l'on apprend en le mettant en plac
 
 La réalisation de ce projet développe des savoir-faire directement transposables en environnement de production pour des postes d'**Administrateur Systèmes et Réseaux**, d'**Ingénieur Infrastructure** ou d'**Analyste SOC / Cybersécurité** :
 
